@@ -21,8 +21,19 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle :app:assembleRelease --stacktrace
+      - name: Sign release APK for installation
+        run: |
+          set -eu
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          APK=$(find app/build/outputs/apk/release -name '*-unsigned.apk' | head -n 1)
+          test -n "$APK"
+          keytool -genkeypair -v -keystore /tmp/voxel-release.jks -storepass android -keypass android -alias voxel -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Voxel Craft,O=Voxel Craft,C=ID'
+          "$BT/zipalign" -f 4 "$APK" /tmp/voxel-aligned.apk
+          mkdir -p signed
+          "$BT/apksigner" sign --ks /tmp/voxel-release.jks --ks-key-alias voxel --ks-pass pass:android --key-pass pass:android --out signed/VOXEL-CRAFT-release.apk /tmp/voxel-aligned.apk
+          "$BT/apksigner" verify --verbose signed/VOXEL-CRAFT-release.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: VoxelWorld-release-unsigned
-          path: app/build/outputs/apk/release/*.apk
+          name: VOXEL-CRAFT-release-signed
+          path: signed/VOXEL-CRAFT-release.apk
           if-no-files-found: error
