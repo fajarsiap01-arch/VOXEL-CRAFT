@@ -1,4 +1,0 @@
-# Voxel World GPU prototype
-Android Java + OpenGL ES 2.0. GPU raycasting, stylized shadows, water reflections (single ray), rain ripples, procedural wind shading, sun glow and approximate light shafts. These are approximations, not the IterationT shader or a full deferred renderer. Bloom is a sun-glow approximation, not a full-screen bloom pass; grass wind is surface shading, not geometry. No true volumetric scattering. No performance guarantee on Helio G70; test on device. Full-resolution raycasting may be slow. World is 48x32x48, not infinite. Original code and colors, no Minecraft assets.
-
-Build: upload all files including .github to a repository. Actions > Build APK > Run workflow. Download VoxelWorld-release-unsigned artifact. Release APK is unsigned and must be signed before installation. Build and device performance not verified.
